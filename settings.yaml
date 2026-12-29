@@ -1,0 +1,37 @@
+apiVersion: theme.halo.run/v1alpha1
+kind: Setting
+metadata:
+  name: theme-yuexiyu-setting
+spec:
+  forms:
+    - group: basic
+      label: 基本设置
+      formSchema:
+        - $el: input
+          type: string
+          label: 站点标语
+          name: slogan
+          defaultValue: 如月之汐 · 予你温柔
+          help: 显示在首页标题下方的一句话。
+        - $el: switch
+          label: 显示文章浏览量
+          name: showVisit
+          defaultValue: true
+        - $el: switch
+          label: 显示分类标签
+          name: showCategory
+          defaultValue: true
+    - group: style
+      label: 外观
+      formSchema:
+        - $el: select
+          label: 主色调
+          name: accentColor
+          defaultValue: teal
+          options:
+            - label: 青绿
+              value: teal
+            - label: 天蓝
+              value: sky
+            - label: 紫罗兰
+              value: violet

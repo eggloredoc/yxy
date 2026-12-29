@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{partials/header :: head('页面未找到')}"></head>
+<body>
+
+<header th:replace="~{partials/header :: header}"></header>
+
+<main class="section">
+  <div class="container" style="text-align:center;padding:60px 0">
+    <h1 style="font-size:42px">404</h1>
+    <p style="color:var(--muted);margin:16px 0">页面不存在或已被移动。</p>
+    <a class="read" th:href="@{/}" style="color:var(--accent)">← 返回首页</a>
+  </div>
+</main>
+
+<footer th:replace="~{partials/footer :: footer}"></footer>
+</body>
+</html>

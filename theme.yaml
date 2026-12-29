@@ -1,1 +1,21 @@
-theme-yuexiyu
+apiVersion: theme.halo.run/v1alpha1
+kind: Theme
+metadata:
+  name: theme-yuexiyu
+spec:
+  displayName: 月汐予
+  author:
+    name: 月汐予
+    website: https://www.yuexiyu.com
+  description: 深色科技风技术博客主题，面向 AI、代码与编程内容分享。
+  logo: /assets/images/logo.png
+  homepage: https://www.yuexiyu.com
+  repo: https://github.com/your-name/theme-yuexiyu
+  issues: https://github.com/your-name/theme-yuexiyu/issues
+  settingName: "theme-yuexiyu-setting"
+  configMapName: "theme-yuexiyu-configMap"
+  version: 1.0.0
+  requires: ">=2.28.0"
+  license:
+    - name: "GPL-3.0"
+      url: "https://github.com/your-name/theme-yuexiyu/blob/main/LICENSE"

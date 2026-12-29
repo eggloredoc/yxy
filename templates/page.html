@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{partials/header :: head(${singlePage.spec.title})}"></head>
+<body>
+
+<header th:replace="~{partials/header :: header}"></header>
+
+<main>
+  <section class="reader-hero">
+    <div class="container">
+      <h1 th:text="${singlePage.spec.title}">页面标题</h1>
+    </div>
+  </section>
+  <article class="reader-body halo-content">
+    <div th:utext="${singlePage.content.content}"></div>
+  </article>
+</main>
+
+<footer th:replace="~{partials/footer :: footer}"></footer>
+</body>
+</html>

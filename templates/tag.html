@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{partials/header :: head(${tag.spec.displayName})}"></head>
+<body>
+
+<header th:replace="~{partials/header :: header}"></header>
+
+<main class="section">
+  <div class="container">
+    <div class="section-head"><div><h3 th:text="'#' + ${tag.spec.displayName}">标签</h3></div></div>
+    <div class="grid">
+      <article class="card" th:each="post : ${posts.items}">
+        <div class="card-inner">
+          <div class="card-top"><span class="mono" th:text="${#temporals.format(post.spec.publishTime,'yyyy-MM-dd')}">日期</span></div>
+          <h3><a th:href="@{${post.status.permalink}}" th:text="${post.spec.title}">标题</a></h3>
+          <p th:text="${post.status.excerpt}">摘要</p>
+          <div class="card-foot"><a class="read" th:href="@{${post.status.permalink}}">阅读 →</a></div>
+        </div>
+      </article>
+    </div>
+    <div class="pager" th:if="${posts.hasPrevious() or posts.hasNext()}">
+      <a th:if="${posts.hasPrevious()}" th:href="@{${posts.prevUrl}}">← 上一页</a>
+      <span class="cur mono" th:text="${posts.page + ' / ' + posts.totalPages}">1 / 1</span>
+      <a th:if="${posts.hasNext()}" th:href="@{${posts.nextUrl}}">下一页 →</a>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{partials/footer :: footer}"></footer>
+</body>
+</html>

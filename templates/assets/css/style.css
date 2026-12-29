@@ -1,0 +1,101 @@
+/* 月汐予主题 · 样式 */
+:root{
+  --bg:#0a0e14; --bg2:#0f151d; --panel:#141c26; --panel2:#1a2430;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --text:#e8eef4; --text-soft:#a9b7c4; --muted:#6b7c8c;
+  --accent:#6ee7b7; --accent2:#7dd3fc; --gold:#d9b878; --violet:#a78bfa;
+  --radius:20px; --shadow:0 20px 60px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 600px at 12% -10%,rgba(125,211,252,.12),transparent 60%),
+    radial-gradient(800px 600px at 95% 10%,rgba(167,139,250,.12),transparent 60%),
+    radial-gradient(700px 500px at 50% 110%,rgba(110,231,183,.10),transparent 60%),
+    var(--bg);
+}
+::selection{background:rgba(110,231,183,.25)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1120px;margin:0 auto;padding:0 28px}
+.mono{font-family:"JetBrains Mono",monospace}
+h1,h2,h3{font-family:"Noto Serif SC",serif}
+
+/* 顶部停靠栏 */
+.dock{
+  position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;
+  display:flex;align-items:center;gap:4px;padding:8px 10px;border-radius:22px;
+  background:rgba(20,28,38,.55);backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid var(--line2);box-shadow:var(--shadow);
+}
+.dock .logo{display:flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;margin-right:6px}
+.dock .logo img{height:34px;width:auto;border-radius:10px}
+.dock .logo .lt{font-family:"Noto Serif SC",serif;font-weight:800;letter-spacing:.12em;font-size:15px}
+.dock nav{display:flex;gap:2px}
+.dock nav a{padding:9px 16px;border-radius:14px;font-size:14px;color:var(--text-soft);transition:color .2s,background .2s}
+.dock nav a:hover,.dock nav a.active{color:var(--accent);background:rgba(255,255,255,.05)}
+
+/* 通用区块 */
+.section{padding:70px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.section-head h2{font-size:28px;font-weight:800}
+.section-head .sub{color:var(--muted);font-size:14px;margin-top:6px}
+
+/* 文章卡片 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{position:relative;border-radius:var(--radius);padding:1px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.card::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(125,211,252,.16),transparent 60%)}
+.card:hover::before{opacity:1}
+.card-inner{position:relative;z-index:1;padding:26px;display:flex;flex-direction:column;gap:14px}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--text-soft)}
+.tag.AI{color:var(--violet);border-color:rgba(167,139,250,.3)}
+.card h3{font-size:19px;line-height:1.5;font-weight:700}
+.card:hover h3{color:var(--accent2)}
+.card p{font-size:14px;color:var(--text-soft)}
+.card-foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.card-foot .read{color:var(--accent)}
+
+/* Hero */
+.hero{padding:150px 0 60px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.25;margin:20px 0 18px;font-weight:900}
+.hero .grad{background:linear-gradient(120deg,var(--accent),var(--accent2),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--text-soft);max-width:560px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent2);letter-spacing:.25em;text-transform:uppercase}
+
+/* 文章详情 */
+.reader-hero{padding:120px 0 30px}
+.reader-hero h1{font-size:clamp(26px,4vw,38px);margin:16px 0 14px;line-height:1.3}
+.reader-meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--text-soft);font-size:14px}
+.reader-body{max-width:760px;margin:0 auto;padding:30px 28px 70px}
+.reader-body h2{font-size:22px;margin:38px 0 16px}
+.reader-body p{margin-bottom:18px;color:var(--text-soft)}
+.reader-body code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:rgba(125,211,252,.1);color:var(--accent2);padding:2px 8px;border-radius:7px}
+.reader-body pre{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;overflow-x:auto;margin:22px 0}
+.reader-body pre code{background:none;padding:0;color:var(--text-soft)}
+.reader-body blockquote{border-left:3px solid var(--accent);padding:6px 0 6px 20px;margin:24px 0;background:rgba(110,231,183,.05)}
+.reader-body img{border-radius:14px;margin:16px 0}
+
+/* 分页 */
+.pager{display:flex;justify-content:center;gap:16px;margin-top:40px}
+.pager a{border:1px solid var(--line2);padding:12px 22px;border-radius:16px;font-size:14px;color:var(--text-soft)}
+.pager a:hover{border-color:var(--accent);color:var(--accent)}
+.pager .cur{color:var(--muted);padding:12px 0}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line);padding:40px 0 26px;margin-top:40px}
+.footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+
+@media (max-width:960px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .grid{grid-template-columns:1fr}
+  .dock nav{display:none}
+}

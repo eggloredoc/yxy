@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{partials/header :: head('归档')}"></head>
+<body>
+
+<header th:replace="~{partials/header :: header}"></header>
+
+<main class="section">
+  <div class="container">
+    <div class="section-head"><div><h2>文章归档</h2><div class="sub">按时间回看写下的每一篇。</div></div></div>
+
+    <div th:each="archive : ${archives.items}">
+      <h2 class="mono" style="color:var(--accent2);margin:26px 0 12px" th:text="${archive.year}">2026</h2>
+      <div th:each="month : ${archive.months}">
+        <div class="mono" style="color:var(--muted);margin:10px 0 6px" th:text="${month.month}">01</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <a th:each="post : ${month.posts}" th:href="@{${post.status.permalink}}"
+             style="display:flex;gap:16px;padding:10px 14px;border-radius:12px"
+             th:text="${post.spec.title}">文章标题</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pager" th:if="${archives.hasPrevious() or archives.hasNext()}">
+      <a th:if="${archives.hasPrevious()}" th:href="@{${archives.prevUrl}}">← 上一页</a>
+      <span class="cur mono" th:text="${archives.page + ' / ' + archives.totalPages}">1 / 1</span>
+      <a th:if="${archives.hasNext()}" th:href="@{${archives.nextUrl}}">下一页 →</a>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{partials/footer :: footer}"></footer>
+</body>
+</html>

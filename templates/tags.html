@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{partials/header :: head('标签')}"></head>
+<body>
+
+<header th:replace="~{partials/header :: header}"></header>
+
+<main class="section">
+  <div class="container">
+    <div class="section-head"><div><h2>标签</h2><div class="sub">按标签浏览文章。</div></div></div>
+    <div class="grid">
+      <a class="card" th:each="tag : ${tags}" th:href="@{${tag.status.permalink}}">
+        <div class="card-inner">
+          <h3 th:text="'#' + ${tag.spec.displayName}">标签</h3>
+          <div class="card-foot"><span class="mono" th:text="${tag.postCount} + ' 篇'">0 篇</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{partials/footer :: footer}"></footer>
+</body>
+</html>

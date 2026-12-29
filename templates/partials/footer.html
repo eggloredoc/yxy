@@ -1,0 +1,13 @@
+<!-- 页脚（片段：footer） -->
+<footer th:fragment="footer">
+  <div class="container footer-inner">
+    <div>
+      <div th:text="${site.title}">月汐予</div>
+      <div class="mono" th:text="${site.subtitle} ?: '如月之汐 · 予你温柔'">如月之汐 · 予你温柔</div>
+    </div>
+    <div class="mono">© <span th:text="${#dates.year(#dates.createNow())}">2026</span> YUE XI YU</div>
+  </div>
+</footer>
+<script th:src="@{/assets/js/main.js}"></script>
+</body>
+</html>
